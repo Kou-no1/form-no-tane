@@ -1,0 +1,19 @@
+{
+  "name": "フォームのたね",
+  "short_name": "フォームのたね",
+  "description": "うごきを見よう。もっと、できる。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6ef",
+  "theme_color": "#142c36",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
