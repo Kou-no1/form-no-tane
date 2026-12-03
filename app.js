@@ -219,5 +219,6 @@ $("print").onclick=()=>window.print();$("help").onclick=()=>$("helpDialog").show
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 $("reflectionDialog").addEventListener("close",()=>{$("reflectionImage").removeAttribute("src");$("good").value="";$("goal").value=""});
 $("reset").onclick=()=>{if(confirm("すべての 映像を けして カメラを とめる？")){stopAll();$("reflectionDialog").close();$("reflectionImage").removeAttribute("src");$("good").value="";$("goal").value="";say("すべての 映像を けしたよ。")}};
+window.addEventListener("form-no-tane:stop-camera",()=>stopAll());
 window.addEventListener("pagehide",()=>stopAll());document.addEventListener("visibilitychange",()=>{if(document.hidden&&running){stopAll();say("あんしんのため カメラを とめたよ。")}});syncButtons();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));

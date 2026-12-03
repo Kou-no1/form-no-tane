@@ -107,7 +107,7 @@ $("cards").append(card);
 function open(){
  if(opened){panel.scrollIntoView({block:"start",behavior:"smooth"});return}
  opened=true;oldSelected=$("cards").querySelector('button[aria-pressed="true"]:not(#vcMode)');
- if(!$("stop").disabled)$("stop").click();
+ window.dispatchEvent(new Event("form-no-tane:stop-camera"));
  for(const b of $("cards").querySelectorAll(".mode"))b.setAttribute("aria-pressed",String(b===card));
  $("cameraStudio").hidden=true;$("cameraControls").hidden=true;$("videoCompareLaunch").hidden=true;panel.hidden=false;
  refresh();panel.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});raf=requestAnimationFrame(tick)
@@ -121,7 +121,7 @@ function close(scroll=true){
 }
 card.onclick=open;$("videoCompareLaunch").onclick=open;$("vcBack").onclick=()=>close();
 $("cards").addEventListener("click",e=>{const b=e.target.closest(".mode");if(opened&&b&&b!==card)close(false)},true);
-$("reset").addEventListener("click",()=>{if(opened&&confirm("2つの どうがを このアプリから はずす？"))clearAll()});
+$("reset").addEventListener("click",e=>{if(!opened)return;e.stopImmediatePropagation();if(confirm("2つの どうがを このアプリから はずす？"))clearAll()},true);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&opened)pausePair()});
 window.addEventListener("pagehide",()=>{if(opened)clearAll()});
 refresh();
