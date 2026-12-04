@@ -107,17 +107,17 @@ $("cards").append(card);
 function open(){
  if(opened){panel.scrollIntoView({block:"start",behavior:"smooth"});return}
  opened=true;oldSelected=$("cards").querySelector('button[aria-pressed="true"]:not(#vcMode)');
- window.dispatchEvent(new Event("form-no-tane:stop-camera"));
+ window.dispatchEvent(new Event("form-no-tane:source-compare"));
  for(const b of $("cards").querySelectorAll(".mode"))b.setAttribute("aria-pressed",String(b===card));
- $("cameraStudio").hidden=true;$("cameraControls").hidden=true;$("videoCompareLaunch").hidden=true;panel.hidden=false;
+ panel.hidden=false;
  refresh();panel.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});raf=requestAnimationFrame(tick)
 }
 function close(scroll=true){
  if(!opened)return;opened=false;cancelAnimationFrame(raf);clearAll();
  if(document.fullscreenElement===panel)document.exitFullscreen().catch(()=>{});
  card.setAttribute("aria-pressed","false");if(oldSelected)oldSelected.setAttribute("aria-pressed","true");
- panel.hidden=true;$("cameraStudio").hidden=false;$("cameraControls").hidden=false;$("videoCompareLaunch").hidden=false;
- if(scroll)$("cameraStudio").scrollIntoView({block:"start",behavior:"smooth"});
+ panel.hidden=true;window.dispatchEvent(new Event("form-no-tane:source-home"));
+ if(scroll)$("sourceHome").scrollIntoView({block:"start",behavior:"smooth"});
 }
 card.onclick=open;$("videoCompareLaunch").onclick=open;$("vcBack").onclick=()=>close();
 $("cards").addEventListener("click",e=>{const b=e.target.closest(".mode");if(opened&&b&&b!==card)close(false)},true);
